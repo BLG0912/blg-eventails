@@ -126,7 +126,8 @@ E[216]=`<div class=h style="--hh:330px">${top_('Sport')}${fb('dx_m3h',24)}<div s
 window.E=E;
 
 var G={'sport-reathle':[[230],[201],[231,1],[204],[232]],'sport-sante':[[240],[211],[241,1],[24],[242]],sport:[[108],[106],[3,1],[107],[4]],nut:[[7],[103],[6,1],[105],[104]],mot:[[21],[23],[20,1],[22],[18]]};
-var only=location.hash.slice(1),LADY=/-lady$/.test(only);only=only.replace(/-lady$/,'');
+var only=location.hash.slice(1),LADY=/-lady$/.test(only),HOM=!LADY;only=only.replace(/-(lady|h)$/,'');
+var HM={mob_X:'jc_sq5','mv_12.0':'jc_sq5_t','mv_252.0':'jc_ga1_t','mv_97.2':'jc_sq6_t','mv_140.0':'jc_ga2_t',or_sq:'jc_sq3_t',or_bp:'jc_po2_t',or_tr:'jc_tr6_t',or_gai:'jc_ga1_t'};
 var LM={av_sq:'lw_sq',or_sq:'lw_sq_t',av_ga:'lw_ga',or_gai:'lw_ga_t',or_bp:'lw_po_t',or_tr:'lw_do_t',g_squat:'lw_bsq',g_tractions:'lw_dl',g_incline:'lw_po',rx_hero:'lw_bsq',rx_dl_t:'lw_dl_t',rx_hs_t:'lw_bsq_t',rx_ep_t:'lw_po_t',sx_gc_t:'lw_ga3_t',sx_ti_t:'lw_br_t',dx_hero:'lw_gl',dx_m1_t:'lw_ds_t',dx_m2_t:'lw_sq2_t',dx_m3_t:'lw_do1_t',dx_m4_t:'lw_gl_t','mv_12.0':'lw_sq5_t','mv_252.0':'lw_br_t','mv_97.2':'lw_sq4_t','mv_140.0':'lw_gl_t',mob_X:'lw_sq5'},
 LF={tr:'lw_do_t',s2:'lw_sq_t',rx_hs:'lw_bsq_t',rx_ep:'lw_po_t',me:'lw_sq4_t',ds:'lw_sq5_t',f4:'lw_ga3_t',mh:'lw_gl_t'},
 LT={231:[['Tractions','Soulevé de terre'],['Poids du corps','50 kg'],['Menton au-dessus de la barre','Barre près des jambes'],['Gainage tenu','Dos droit']],232:[['Développé incliné','Pompes'],['2 × 16 kg','Poids du corps'],['Banc à 30°','Mains sous les épaules'],['Coudes à 45°','Corps gainé']],107:[['Tractions','Dorsaux']],204:[['Hack squat','Squat à la barre'],['Développé','Pompes'],['2 × 12 → <span style="color:#fff;font-weight:800">2 × 20 kg','8 → <span style="color:#fff;font-weight:800">20 d’affilée']]};
@@ -138,7 +139,7 @@ stages.forEach(function(sg){
  L.forEach(function(o,i){
   var ph=document.createElement('div');ph.className='ph';
   var d=i-c;ph.style.transformOrigin='50% 50%';ph.style.transform='translate('+(d*350)+'px,'+(d*d*22)+'px) rotate('+(d*5)+'deg)';ph.style.zIndex=10-Math.abs(i-c);
-  ph.innerHTML='<div class=tm>9:41</div><div class=isl></div><div class=bat></div><div class=scr>'+(LADY?lady(E[o[0]],o[0]):E[o[0]])+'</div>';
+  ph.innerHTML='<div class=tm>9:41</div><div class=isl></div><div class=bat></div><div class=scr>'+(LADY?lady(E[o[0]],o[0]):HOM?E[o[0]].replace(/a\/([\w.]+)\.jpg/g,function(m,n){return HM[n]?'a/'+HM[n]+'.jpg':m}):E[o[0]])+'</div>';
   fan.appendChild(ph);
   var sc=ph.querySelector('.scr');
   if(!o[1]){sc.querySelectorAll('.B').forEach(function(b){b.remove()})}
